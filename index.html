@@ -1,9 +1,10 @@
+<!-- El duende — MAXXA 3D (v7) -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La búsqueda del cuadro del duende — MAXXA 3D</title>
+  <title>El duende — MAXXA 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -685,6 +686,121 @@
       display: block;
     }
 
+    /* Eric Ortega Memorial Close-Up Modal (Café) */
+    .memorial-scene {
+      background: radial-gradient(circle at 50% 42%, rgba(251, 191, 36, 0.16), rgba(9, 14, 28, 0.96) 72%);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 18px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .memorial-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+    .memorial-photo-frame {
+      width: 210px;
+      height: 248px;
+      padding: 9px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #d97706, #78350f, #f5c542);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7), 0 0 24px rgba(251, 191, 36, 0.18);
+    }
+    .memorial-photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .memorial-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .memorial-photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 16px;
+      color: #fde68a;
+      font-size: 0.88rem;
+    }
+    .memorial-candle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 4px;
+    }
+    .candle-flame {
+      width: 20px;
+      height: 32px;
+      background: radial-gradient(ellipse at 50% 72%, #ffffff 10%, #fde047 45%, #f97316 82%, rgba(249, 115, 22, 0) 100%);
+      border-radius: 50% 50% 38% 38% / 65% 65% 35% 35%;
+      box-shadow: 0 0 20px 6px rgba(251, 191, 36, 0.58), 0 0 42px 12px rgba(249, 115, 22, 0.28);
+      transform-origin: 50% 90%;
+      animation: flickerCandle 2.1s infinite ease-in-out alternate;
+    }
+    .candle-wick {
+      width: 3px;
+      height: 7px;
+      background: #1e293b;
+      margin-top: -2px;
+    }
+    .candle-wax {
+      width: 44px;
+      height: 82px;
+      background: linear-gradient(90deg, #fef3c7, #fffbeb 45%, #fde68a);
+      border-radius: 8px 8px 5px 5px;
+      box-shadow: inset 0 4px 8px rgba(251, 191, 36, 0.35), 0 8px 18px rgba(0, 0, 0, 0.5);
+    }
+    .candle-holder {
+      width: 64px;
+      height: 12px;
+      background: linear-gradient(90deg, #92400e, #f5c542, #78350f);
+      border-radius: 999px;
+      margin-top: -2px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+    @keyframes flickerCandle {
+      0%   { transform: scale(1, 1) rotate(-2deg); opacity: 0.94; }
+      35%  { transform: scale(0.95, 1.06) rotate(2deg); opacity: 1; }
+      70%  { transform: scale(1.04, 0.96) rotate(-1.5deg); opacity: 0.92; }
+      100% { transform: scale(0.98, 1.05) rotate(2.5deg); opacity: 1; }
+    }
+    .memorial-plaque {
+      background: linear-gradient(145deg, #f5c542, #b47b18, #fde68a);
+      padding: 3px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      width: 100%;
+      max-width: 380px;
+    }
+    .memorial-plaque-inner {
+      background: #141c2f;
+      border-radius: 11px;
+      padding: 12px 18px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      color: #fde68a;
+      letter-spacing: 0.02em;
+    }
+
     /* Ending Tribute & Credits Screen */
     #ending-screen {
       position: fixed;
@@ -807,7 +923,7 @@
   <div id="title-screen">
     <div class="title-card">
       <div class="brand-pill">MAXXA · Piso 16 · Las Condes, Santiago</div>
-      <h1>La búsqueda del cuadro del duende</h1>
+      <h1>El duende</h1>
       <p class="title-subtitle">
         Una aventura 3D de misterio, humor corporativo y un desenlace inolvidable protagonizada por <strong>Bruno Marín</strong>.
       </p>
@@ -960,6 +1076,46 @@
     </div>
   </div>
 
+  <!-- Memorial Altar Close-Up Modal (Eric Ortega - Café) -->
+  <div id="modal-eric" class="modal-backdrop">
+    <div class="modal-card" style="max-width: 460px; border-color: rgba(245, 197, 66, 0.65);">
+      <div class="modal-header" style="background: linear-gradient(90deg, #1e293b, #0f172a);">
+        <div class="modal-title" style="color: #fde68a;">🕯️ Rincón Conmemorativo · Café</div>
+        <button class="modal-close" data-close="modal-eric">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="memorial-scene">
+          <div class="memorial-stage">
+            <div class="memorial-photo-frame">
+              <div class="memorial-photo-inner">
+                <img
+                  id="eric-memorial-img"
+                  src="https://i.ibb.co/CphGCq0g/image.png"
+                  alt="En memoria de Eric Ortega (2024-2026)"
+                  onerror="this.style.display='none'; document.getElementById('eric-memorial-fallback').style.display='flex';"
+                />
+                <div id="eric-memorial-fallback" class="memorial-photo-fallback">
+                  <span style="font-size:2.4rem;">🕯️</span>
+                  <strong>Eric Ortega</strong>
+                  <span style="color:#cbd5e1; font-size:0.8rem;">2024 - 2026</span>
+                </div>
+              </div>
+            </div>
+            <div class="memorial-candle-wrap" aria-hidden="true">
+              <div class="candle-flame"></div>
+              <div class="candle-wick"></div>
+              <div class="candle-wax"></div>
+              <div class="candle-holder"></div>
+            </div>
+          </div>
+          <div class="memorial-plaque">
+            <div class="memorial-plaque-inner">En memoria de Eric Ortega (2024-2026)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Ending Tribute & Credits -->
   <div id="ending-screen">
     <div class="tribute-card">
@@ -982,7 +1138,7 @@
       </div>
       <p class="tribute-quote">«Encuentra el cuadro del duende...»</p>
       <div class="credits-list">
-        <strong>La búsqueda del cuadro del duende</strong><br />
+        <strong>El duende</strong><br />
         Protagonizada por Bruno Marín<br />
         Ambientada en MAXXA · Piso 16, Las Condes, Santiago de Chile<br />
         Con Brunito Arias, Don Julio, Marquitos, Coni, Manu, Benja, Tien y el Corpóreo de MAXXA<br />
@@ -1327,13 +1483,25 @@
         </svg>`,
       coni: () => `
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <rect width="100" height="100" fill="#fce7f3"/>
-          <path d="M22 98 C22 72 78 72 78 98 Z" fill="#db2777"/>
-          <path d="M23 70 C21 22 79 22 77 70 Z" fill="#111827"/>
-          <circle cx="50" cy="49" r="21" fill="#f5cfb4"/>
-          <circle cx="42" cy="48" r="3" fill="#1e293b"/>
-          <circle cx="58" cy="48" r="3" fill="#1e293b"/>
-          <path d="M41 58 Q50 66 59 57" fill="none" stroke="#9d174d" stroke-width="2.6" stroke-linecap="round"/>
+          <rect width="100" height="100" fill="#fee2e2"/>
+          <path d="M24 68 C22 20 78 20 76 68 Z" fill="#1c1917"/>
+          <path d="M16 98 C16 70 84 70 84 98 Z" fill="#c81e2b"/>
+          <polygon points="41,72 59,72 50,90" fill="#f8fafc"/>
+          <path d="M38 71 L46 77 L42 82 Z" fill="#991b1b"/>
+          <path d="M62 71 L54 77 L58 82 Z" fill="#991b1b"/>
+          <line x1="50" y1="88" x2="50" y2="98" stroke="#450a0a" stroke-width="2.2"/>
+          <line x1="21" y1="80" x2="34" y2="73" stroke="#ffffff" stroke-width="2"/>
+          <line x1="19" y1="85" x2="33" y2="77" stroke="#ffffff" stroke-width="2"/>
+          <line x1="17" y1="90" x2="32" y2="81" stroke="#ffffff" stroke-width="2"/>
+          <line x1="79" y1="80" x2="66" y2="73" stroke="#ffffff" stroke-width="2"/>
+          <line x1="81" y1="85" x2="67" y2="77" stroke="#ffffff" stroke-width="2"/>
+          <line x1="83" y1="90" x2="68" y2="81" stroke="#ffffff" stroke-width="2"/>
+          <rect x="44" y="63" width="12" height="11" rx="5" fill="#f5cfb4"/>
+          <circle cx="50" cy="47" r="20" fill="#f5cfb4"/>
+          <path d="M28 44 C29 22 71 22 72 44 C64 31 36 31 28 44 Z" fill="#1c1917"/>
+          <circle cx="42" cy="47" r="2.8" fill="#1e293b"/>
+          <circle cx="58" cy="47" r="2.8" fill="#1e293b"/>
+          <path d="M42 57 Q50 63 58 56" fill="none" stroke="#991b1b" stroke-width="2.5" stroke-linecap="round"/>
         </svg>`,
       manu: () => `
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -1421,6 +1589,7 @@
         'Don Julio (Recepción)': 165,
         'Marquitos (Operaciones)': 225,
         'Coni (Marketing)': 415,
+        'Maxxito (Marketing)': 415,
         'Manu (Legal)': 185,
         'Benja (TI)': 275,
         'Tien (Café)': 335,
@@ -1446,8 +1615,8 @@
           desc: 'Marquitos llevó el cuadro a Marketing porque Coni dijo que necesitaba "inspiración literaria" para su libro.'
         },
         marketing: {
-          title: 'Confiscación de Legal',
-          desc: 'Coni se rió demasiado al mirar el cuadro y Manu de Legal se lo llevó para "evitar demandas por impacto emocional".'
+          title: 'El dato de "Maxxito" y Legal',
+          desc: 'En Marketing me atendió "Maxxito" negando ser Coni, se burló del cuadro y me reveló que Manu de Legal lo confiscó para evitar crisis existenciales.'
         },
         legal: {
           title: 'La llave en la Sala Pecera',
@@ -1464,6 +1633,10 @@
         tien_reflexion: {
           title: 'Consejo de Tien en el Café',
           desc: 'Tien, entre sorbos de matcha latte y Simone de Beauvoir, me dijo que a veces lo que buscamos afuera ya vive frente a nuestros ojos.'
+        },
+        feminismo_simone: {
+          title: 'Feminismo: «El segundo sexo»',
+          desc: '«No se nace mujer: se llega a serlo». Simone de Beauvoir plantea que los roles de género no son un destino biológico, sino una construcción cultural e histórica que podemos cuestionar.'
         }
       },
       items: {
@@ -1759,7 +1932,7 @@
     }
 
     /* =========================================================================
-       5. PROCEDURAL TEXTURES (Floral Shirt, Green "N" Sneakers, Horse Game, MAXXA)
+       5. PROCEDURAL TEXTURES (Floral Shirt, Track Jacket, Sneakers, Horse Game)
        ========================================================================= */
     function createBrunoFloralShirtTexture() {
       const canvas = document.createElement('canvas');
@@ -1808,6 +1981,78 @@
       ctx.fillText('TOMORROW', 0, -68);
       ctx.fillText('SEASON', 0, -54);
       ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createConiTrackJacketTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+
+      // Base sporty crimson-red jacket fabric
+      ctx.fillStyle = '#c81e2b';
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Darker ribbed bottom hem
+      ctx.fillStyle = '#991b1b';
+      ctx.fillRect(0, 226, 256, 30);
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 226);
+      ctx.lineTo(256, 226);
+      ctx.stroke();
+
+      // White inner t-shirt visible at top V-opening (CylinderGeometry front is centered at x = 128)
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.moveTo(106, 0);
+      ctx.lineTo(150, 0);
+      ctx.lineTo(128, 92);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle inner tee crew-neck trim
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(128, 4, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      // Sporty red jacket lapels framing the V-neck
+      ctx.strokeStyle = '#88131d';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(104, 0);
+      ctx.lineTo(128, 94);
+      ctx.lineTo(152, 0);
+      ctx.stroke();
+
+      // Center front zipper from V-point down to bottom hem
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(128, 92);
+      ctx.lineTo(128, 256);
+      ctx.stroke();
+
+      // Metallic zipper pull tab
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(125, 95, 6, 13);
+
+      // Angled sporty welt pockets on left and right front
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(88, 160);
+      ctx.lineTo(102, 202);
+      ctx.moveTo(168, 160);
+      ctx.lineTo(154, 202);
+      ctx.stroke();
 
       const tex = new THREE.CanvasTexture(canvas);
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -1989,7 +2234,7 @@
     }
 
     /* =========================================================================
-       6. STYLIZED 3D CHARACTER & MASCOT FACTORY (v5 Natural Humanoid Base)
+       6. STYLIZED 3D CHARACTER & MASCOT FACTORY (Natural Humanoid Base)
        ========================================================================= */
     class CharacterFactory {
       static create(opts = {}) {
@@ -1997,6 +2242,7 @@
           skinColor = 0xf3c6a5,
           shirtColor = 0x1e3a8a,
           shirtTexture = null,
+          armTrackStripes = false,
           pantsColor = 0x1e293b,
           shoeColor = 0x1f2937,
           whiteSneakers = false,
@@ -2041,6 +2287,7 @@
         const shirtMat = shirtTexture
           ? new THREE.MeshStandardMaterial({ map: shirtTexture, roughness: 0.72 })
           : new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.72 });
+        const solidShirtMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.72 });
         const jacketMat = new THREE.MeshStandardMaterial({ color: hoodieColor, roughness: 0.78 });
         const pantsMat = new THREE.MeshStandardMaterial({ color: pantsColor, roughness: 0.80 });
         const hairMat = new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.72 });
@@ -2204,11 +2451,32 @@
         // Rounded upper chest / sloped shoulders cap
         const shoulderCap = new THREE.Mesh(
           new THREE.SphereGeometry(shoulderW * 0.98, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.5),
-          openZipHoodie ? jacketMat : shirtMat
+          openZipHoodie ? jacketMat : (armTrackStripes ? solidShirtMat : shirtMat)
         );
         shoulderCap.scale.set(1.08, 0.42, 0.68);
         shoulderCap.position.y = 0.23;
         torsoGroup.add(shoulderCap);
+
+        // Sporty track jacket collar & shoulder stripes (Coni)
+        if (armTrackStripes) {
+          const collarRibMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.75 });
+          const collarRing = new THREE.Mesh(
+            new THREE.TorusGeometry(0.078, 0.020, 8, 16, Math.PI * 1.35),
+            collarRibMat
+          );
+          collarRing.rotation.x = Math.PI / 2;
+          collarRing.rotation.z = Math.PI * 0.825;
+          collarRing.position.set(0, 0.265, -0.005);
+          torsoGroup.add(collarRing);
+
+          // White inner crew-neck tee peeking at base of neck
+          const innerTeeTop = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.068, 0.076, 0.04, 12),
+            new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6 })
+          );
+          innerTeeTop.position.set(0, 0.252, 0.022);
+          torsoGroup.add(innerTeeTop);
+        }
 
         // Open Zip-Up Hoodie Layer over T-Shirt (Bruno)
         if (openZipHoodie) {
@@ -2308,8 +2576,14 @@
         // ---------------------------------------------------------------------
         // 3. ARTICULATED ARMS (Shoulder -> Upper Arm -> Elbow -> Forearm -> Hand)
         // ---------------------------------------------------------------------
-        const armOuterMat = openZipHoodie ? jacketMat : shirtMat;
+        const armOuterMat = openZipHoodie ? jacketMat : (armTrackStripes ? solidShirtMat : shirtMat);
         const armX = femaleProportions ? 0.225 : 0.255;
+        const stripeWhiteMat = armTrackStripes
+          ? new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 })
+          : null;
+        const trackCuffMat = armTrackStripes
+          ? new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.78 })
+          : null;
 
         const makeArm = (side) => {
           const shoulderPivot = new THREE.Group();
@@ -2327,6 +2601,15 @@
           upperArm.castShadow = true;
           shoulderPivot.add(upperArm);
 
+          // 3 White Track Stripes along upper sleeve (Coni)
+          if (armTrackStripes && stripeWhiteMat) {
+            [-0.018, 0, 0.018].forEach((zOff) => {
+              const uStripe = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.25, 0.008), stripeWhiteMat);
+              uStripe.position.set(side * 0.057, -0.115, zOff);
+              shoulderPivot.add(uStripe);
+            });
+          }
+
           // Elbow pivot & forearm
           const elbowPivot = new THREE.Group();
           elbowPivot.position.set(0, -0.24, 0);
@@ -2342,6 +2625,21 @@
           forearm.position.y = -0.115;
           forearm.castShadow = true;
           elbowPivot.add(forearm);
+
+          // 3 White Track Stripes along lower sleeve + ribbed red cuff (Coni)
+          if (armTrackStripes && stripeWhiteMat && trackCuffMat) {
+            [-0.015, 0, 0.015].forEach((zOff) => {
+              const fStripe = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.20, 0.007), stripeWhiteMat);
+              fStripe.position.set(side * 0.046, -0.10, zOff);
+              elbowPivot.add(fStripe);
+            });
+            const trackCuff = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.046, 0.044, 0.038, 10),
+              trackCuffMat
+            );
+            trackCuff.position.y = -0.218;
+            elbowPivot.add(trackCuff);
+          }
 
           // Ribbed cuff for hoodie/dress shirt
           if (openZipHoodie || dressShirt) {
@@ -2857,6 +3155,7 @@
         this.drapedCloth = null;
         this.invoiceGlow = null;
         this.horseGameScreen = null;
+        this.ericCandle = null;
       }
 
       addCollider(minX, maxX, minZ, maxZ, tag = '') {
@@ -3348,8 +3647,8 @@
         this.buildOperaciones(scene);  // OPERACIONES (Marquitos)
         this.buildBrunoArea(scene);    // PUESTO DE BRUNO ($1M Invoice)
         this.buildTISector(scene);     // TI (Benja + Animated Horse Racing Game)
-        this.buildCafeSector(scene);   // CAFÉ (Tien + Matcha Latte + Book)
-        this.buildMarketing(scene);    // MARKETING (Coni + Book Manuscripts)
+        this.buildCafeSector(scene);   // CAFÉ (Tien + Matcha Latte + Book + Eric Ortega Altar)
+        this.buildMarketing(scene);    // MARKETING (Coni / Maxxito + Book Manuscripts)
         this.buildLegal(scene);        // LEGAL (Manu + Kickboxing Gloves)
 
         // 4. Exterior Santiago & Cordillera de los Andes
@@ -4082,6 +4381,128 @@
         machine.position.set(-13.8, 1.28, -13.6);
         scene.add(machine);
 
+        // Memorial Altar on Café Counter ("En memoria de Eric Ortega")
+        const altarGroup = new THREE.Group();
+        altarGroup.position.set(-12.05, 1.0, -13.38);
+        altarGroup.rotation.y = 0.26;
+
+        // Small wooden/golden mat base
+        const matBase = new THREE.Mesh(
+          new THREE.BoxGeometry(0.68, 0.02, 0.42),
+          new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.7 })
+        );
+        matBase.position.y = 0.01;
+        altarGroup.add(matBase);
+
+        // Framed Photo in 3D (tilted slightly back with stand)
+        const photoFrameGroup = new THREE.Group();
+        photoFrameGroup.position.set(-0.11, 0.19, -0.02);
+        photoFrameGroup.rotation.x = -0.18;
+
+        const goldFrameMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.75, roughness: 0.28 });
+        const frameBox = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.35, 0.03), goldFrameMat);
+        frameBox.castShadow = true;
+        photoFrameGroup.add(frameBox);
+
+        // Procedural fallback canvas texture for the 3D photo frame
+        const fbCanvas = document.createElement('canvas');
+        fbCanvas.width = 128;
+        fbCanvas.height = 160;
+        const fbCtx = fbCanvas.getContext('2d');
+        fbCtx.fillStyle = '#1e293b';
+        fbCtx.fillRect(0, 0, 128, 160);
+        fbCtx.strokeStyle = '#f5c542';
+        fbCtx.lineWidth = 6;
+        fbCtx.strokeRect(8, 8, 112, 144);
+        fbCtx.fillStyle = '#fde68a';
+        fbCtx.font = '700 15px Nunito, sans-serif';
+        fbCtx.textAlign = 'center';
+        fbCtx.fillText('Eric', 64, 74);
+        fbCtx.fillText('Ortega', 64, 94);
+        fbCtx.fillStyle = '#cbd5e1';
+        fbCtx.font = '600 11px Nunito, sans-serif';
+        fbCtx.fillText('2024 - 2026', 64, 118);
+
+        const fbPhotoTex = new THREE.CanvasTexture(fbCanvas);
+        fbPhotoTex.colorSpace = THREE.SRGBColorSpace;
+        const photoMat = new THREE.MeshStandardMaterial({ map: fbPhotoTex, roughness: 0.45 });
+        const photoPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.23, 0.29), photoMat);
+        photoPlane.position.z = 0.017;
+        photoFrameGroup.add(photoPlane);
+
+        const frameStand = new THREE.Mesh(
+          new THREE.BoxGeometry(0.06, 0.22, 0.02),
+          new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.8 })
+        );
+        frameStand.position.set(0, -0.05, -0.06);
+        frameStand.rotation.x = 0.38;
+        photoFrameGroup.add(frameStand);
+        altarGroup.add(photoFrameGroup);
+
+        const ericLoader = new THREE.TextureLoader();
+        ericLoader.setCrossOrigin('anonymous');
+        ericLoader.load(
+          'https://i.ibb.co/CphGCq0g/image.png',
+          (tex) => {
+            tex.colorSpace = THREE.SRGBColorSpace;
+            photoMat.map = tex;
+            photoMat.needsUpdate = true;
+          },
+          undefined,
+          () => {
+            // Keep procedural canvas portrait silently if CORS blocks WebGL texture
+          }
+        );
+
+        // Lit Candle next to the framed photo
+        const candleGroup = new THREE.Group();
+        candleGroup.position.set(0.17, 0.02, 0.04);
+
+        const holderDisc = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.072, 0.082, 0.02, 14),
+          goldFrameMat
+        );
+        holderDisc.position.y = 0.01;
+        candleGroup.add(holderDisc);
+
+        const candleWax = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.045, 0.048, 0.15, 14),
+          new THREE.MeshStandardMaterial({ color: 0xfffbeb, roughness: 0.55 })
+        );
+        candleWax.position.y = 0.095;
+        candleWax.castShadow = true;
+        candleGroup.add(candleWax);
+
+        const wick = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.004, 0.004, 0.022, 6),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b })
+        );
+        wick.position.y = 0.178;
+        candleGroup.add(wick);
+
+        const candleFlame = new THREE.Mesh(
+          new THREE.SphereGeometry(0.022, 10, 10),
+          new THREE.MeshBasicMaterial({ color: 0xfde047 })
+        );
+        candleFlame.scale.set(0.85, 1.65, 0.85);
+        candleFlame.position.y = 0.21;
+        candleGroup.add(candleFlame);
+
+        const flameGlow = new THREE.Mesh(
+          new THREE.SphereGeometry(0.052, 10, 10),
+          new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.32, depthWrite: false })
+        );
+        flameGlow.position.y = 0.21;
+        candleGroup.add(flameGlow);
+
+        const candleLight = new THREE.PointLight(0xffb74d, 1.7, 3.2);
+        candleLight.position.set(0, 0.26, 0.04);
+        candleGroup.add(candleLight);
+
+        altarGroup.add(candleGroup);
+        scene.add(altarGroup);
+        this.ericCandle = { flame: candleFlame, glow: flameGlow, light: candleLight };
+
         // Round cafe table near Tien
         const rTable = new THREE.Mesh(
           new THREE.CylinderGeometry(0.75, 0.75, 0.08, 20),
@@ -4440,7 +4861,7 @@
           }
         });
 
-        // 3. Operaciones — Marquitos (slightly moreno, indoor sunglasses)
+        // 3. Operaciones — Marquitos (slightly moreno, indoor sunglasses, scale 0.88)
         this.addNPC({
           id: 'marquitos',
           pos: [11.1, 1.0],
@@ -4453,20 +4874,23 @@
             whiteSneakers: true,
             hairColor: 0x171717,
             hasSunglasses: true,
-            isSmiling: true
+            isSmiling: true,
+            scale: 0.88
           }
         });
 
-        // 4. Marketing — Coni (natural female base body, slightly shorter 0.88, black hair)
+        // 4. Marketing — Coni / "Maxxito" (red sporty zip track jacket with 3 white stripes on sleeves, black hair, dark pants, 3-stripe white sneakers, scale 0.88)
         this.addNPC({
           id: 'coni',
           pos: [-11.1, -2.5],
           rotY: Math.PI / 2,
           appearance: {
             skinColor: 0xf5cfb4,
-            shirtColor: 0xdb2777,
+            shirtColor: 0xc81e2b,
+            shirtTexture: createConiTrackJacketTexture(),
+            armTrackStripes: true,
             pantsColor: 0x1e293b,
-            whiteSneakers: true,
+            threeStripeSneakers: true,
             hairColor: 0x111827,
             longHair: true,
             femaleProportions: true,
@@ -4531,7 +4955,7 @@
           }
         });
 
-        // 8. Corpóreo de MAXXA (Unchanged: Giant Orange X with googly eyes, mascot arms/gloves & connected legs)
+        // 8. Corpóreo de MAXXA (Giant Orange X with googly eyes, mascot arms/gloves & connected legs)
         this.addNPC({
           id: 'corporeo',
           pos: [-5.4, 11.2],
@@ -4555,7 +4979,7 @@
           }
         });
 
-        // 10. Ambient background coworker patrolling hallway (upgraded to natural humanoid base)
+        // 10. Ambient background coworker patrolling hallway
         this.addNPC({
           id: 'ambient_1',
           pos: [8.8, -6.5],
@@ -4635,7 +5059,7 @@
         this.officeScene = this.builder.buildOfficeScene();
         this.darkRoomScene = this.builder.buildDarkRoomScene(this.mirrorRT);
 
-        // Bruno Marín (v5 natural humanoid: open black zip hoodie over yellow botanical t-shirt, chinstrap beard, glasses, gray joggers, white sneakers)
+        // Bruno Marín (open black zip hoodie over yellow botanical t-shirt, chinstrap beard, glasses, gray joggers, white sneakers)
         this.bruno = CharacterFactory.create({
           skinColor: 0xf5cfb0,
           shirtTexture: createBrunoFloralShirtTexture(),
@@ -4678,6 +5102,7 @@
         return new Promise((resolve) => {
           const el = document.getElementById('fade-overlay');
           el.style.transitionDuration = `${duration}ms`;
+          el.style.opacity = '';
           el.classList.toggle('active', toBlack);
           setTimeout(resolve, duration);
         });
@@ -4748,6 +5173,12 @@
             return;
           }
 
+          // Close any open modal (Eric memorial, journal, inventory, pause) cleanly with ESC
+          if (e.code === 'Escape' && document.querySelector('.modal-backdrop.open')) {
+            this.closeAllModals();
+            return;
+          }
+
           if (e.code === 'KeyE') {
             if (this.dialogue.active) {
               this.dialogue.nextLine();
@@ -4761,8 +5192,7 @@
             if (document.getElementById('modal-inventory').classList.contains('open')) this.closeAllModals();
             else this.openModal('modal-inventory');
           } else if (e.code === 'Escape' && (this.story.chapter === 'OFFICE' || this.story.chapter === 'DARKROOM')) {
-            if (document.querySelector('.modal-backdrop.open')) this.closeAllModals();
-            else this.openModal('modal-pause');
+            this.openModal('modal-pause');
           }
         });
 
@@ -5057,7 +5487,7 @@
           }
         });
 
-        // 5. Marketing — Coni (irreverent writer, black hair, slightly shorter)
+        // 5. Marketing — Coni & her irreverent alter ego "Maxxito"
         this.interactions.register({
           id: 'npc_coni',
           label: 'Hablar con Coni (Marketing)',
@@ -5067,14 +5497,20 @@
             this.player.locked = true;
             if (!this.story.flags.talkedMarquitos) {
               this.dialogue.start([
-                { speaker: 'Coni (Marketing)', portrait: 'coni', text: '¡Bruno! No me interrumpas que estoy en el capítulo más irreverente de mi libro: "Crónicas de un lunes sin café y otras tragedias corporativas".' }
+                { speaker: 'Coni (Marketing)', portrait: 'coni', text: '¡Bruno! No me interrumpas que estoy en el capítulo más irreverente de mi libro: "Crónicas de un lunes sin café y otras tragedias corporativas".' },
+                { speaker: 'Coni (Marketing)', portrait: 'coni', text: 'Spoiler del capítulo 3: si caminas rápido con un notebook abierto, nadie te pide KPIs. ¡Ahora déjame escribir que se me va la musa!' }
               ], () => { this.player.locked = false; });
             } else if (!this.story.flags.talkedConi) {
               this.story.flags.talkedConi = true;
               this.dialogue.start([
-                { speaker: 'Coni (Marketing)', portrait: 'coni', text: '¡JAJAJA! ¿El cuadro del duende de un millón de pesos? Bruno, cuando lo vi casi me caigo de la silla, es material nivel Premio Nobel del absurdo.' },
-                { speaker: 'Coni (Marketing)', portrait: 'coni', text: 'Quería incluirlo como capítulo 4 de mi libro, pero llegó Manu de Legal tirando patadas de kickboxing al aire y dijo que el cuadro podía generar "crisis existenciales en horario hábil".' },
-                { speaker: 'Coni (Marketing)', portrait: 'coni', text: 'Así que se lo llevó confiscado a Legal, aquí al ladito hacia el sur. ¡Suerte con el abogado ninja!' }
+                { speaker: 'Bruno Marín', portrait: 'bruno', text: '¡Coni! Marquitos me contó que te trajiste mi cuadro del duende para inspirarte con tu libro...' },
+                { speaker: 'Maxxito (Marketing)', portrait: 'coni', text: '¿Coni? ¿Quién es Coni, mi rey? Aquí no trabaja ninguna Coni. Te habla MAXXITO, leyenda urbana y embajador del outfit deportivo en horario de oficina.' },
+                { speaker: 'Bruno Marín', portrait: 'bruno', text: 'Coni, por favor... estás parada en tu puesto, al lado de tus borradores, solo que con un polerón rojo de tres líneas.' },
+                { speaker: 'Maxxito (Marketing)', portrait: 'coni', text: '¡Calumnias! Difamación sin pruebas. Estas tres franjas blancas son pura aerodinámica ejecutiva, papito. Coni se fue a un retiro espiritual en Rancagua y me dejó a cargo.' },
+                { speaker: 'Maxxito (Marketing)', portrait: 'coni', text: 'Aunque te voy a ser sincero: pagar UN MILLÓN DE PESOS por ese cuadro es la talla del siglo... ¡JAJAJA, perdón, hasta a Maxxito se le salió la carcajada!' },
+                { speaker: 'Bruno Marín', portrait: 'bruno', text: 'Ya po, "Maxxito"... ¿me vas a ayudar o no sabes dónde quedó el cuadro?' },
+                { speaker: 'Maxxito (Marketing)', portrait: 'coni', text: 'Tranquilo, compadre, que Maxxito lo sabe TODO en este piso. Llegó Manu de Legal tirando patadas de kickboxing al aire y confiscó el cuadro para evitar "demandas por daño psicológico severo".' },
+                { speaker: 'Maxxito (Marketing)', portrait: 'coni', text: 'Anda a preguntarle a Legal, aquí mismo hacia el sur. Y si te preguntan quién te dio el dato... fue Maxxito, nunca estuve aquí. ¡Paz!' }
               ], () => {
                 this.story.addClue('marketing');
                 this.story.setMission('Consultar con Manu en Legal (esquina suroeste).');
@@ -5082,7 +5518,7 @@
               });
             } else {
               this.dialogue.start([
-                { speaker: 'Coni (Marketing)', portrait: 'coni', text: 'Manu de Legal se llevó tu obra maestra, Bruno. Si sales vivo del cuadro, te dedico el prólogo de mi libro.' }
+                { speaker: 'Maxxito (Marketing)', portrait: 'coni', text: 'Ya te dije, mi rey: Coni no existe, puro Maxxito en la casa. Tu cuadro lo confiscó Manu en Legal, ¡anda a negociar con el abogado ninja!' }
               ], () => { this.player.locked = false; });
             }
           }
@@ -5154,7 +5590,7 @@
           }
         });
 
-        // 8. Café — Tien (Matcha latte & Simone de Beauvoir's "El segundo sexo")
+        // 8. Café — Tien (Matcha latte & Simone de Beauvoir's "El segundo sexo" -> Unlocks Feminism Knowledge)
         this.interactions.register({
           id: 'npc_tien',
           label: 'Hablar con Tien (Café)',
@@ -5162,14 +5598,33 @@
           radius: 2.8,
           onInteract: () => {
             this.player.locked = true;
+            const alreadyUnlockedFeminism = this.story.clues.some(c => c.id === 'feminismo_simone');
             this.dialogue.start([
               { speaker: 'Tien (Café)', portrait: 'tien', text: 'Hola, Bruno... *toma un sorbo tranquilo de matcha latte* Estoy leyendo «El segundo sexo» de Simone de Beauvoir.' },
-              { speaker: 'Tien (Café)', portrait: 'tien', text: 'Es fascinante pensar cómo nos construimos a través de la mirada de los demás... y de cómo nos miramos a nosotros mismos.' },
-              { speaker: 'Tien (Café)', portrait: 'tien', text: 'Si estás buscando ese cuadro con tanta urgencia, quizá lo que buscas afuera ya estuvo siempre frente a tus ojos.' }
+              { speaker: 'Tien (Café)', portrait: 'tien', text: 'Hay una idea fundamental en este libro: «No se nace mujer: se llega a serlo». Explica cómo los roles de género no son un destino biológico, sino una construcción cultural e histórica.' },
+              { speaker: 'Tien (Café)', portrait: 'tien', text: 'Es fascinante pensar cómo nos definimos frente a la mirada ajena... y si buscas ese cuadro con tanta urgencia, quizá lo que buscas afuera ya estuvo siempre frente a tus ojos.' }
             ], () => {
               this.story.addClue('tien_reflexion');
+              this.story.addClue('feminismo_simone');
+              if (!alreadyUnlockedFeminism) {
+                this.hud.showToast(
+                  'Nuevo conocimiento sobre feminismo desbloqueado',
+                  '«El segundo sexo» de Simone de Beauvoir registrado en tu Diario (J).'
+                );
+              }
               this.player.locked = false;
             });
+          }
+        });
+
+        // 8b. Café Counter — Memorial Altar ("En memoria de Eric Ortega")
+        this.interactions.register({
+          id: 'altar_eric_ortega',
+          label: 'Ver foto y vela (Eric Ortega)',
+          pos: new THREE.Vector3(-12.05, 1.1, -13.1),
+          radius: 2.5,
+          onInteract: () => {
+            this.openModal('modal-eric');
           }
         });
 
@@ -5468,6 +5923,14 @@
           if (this.activeScene === this.officeScene) {
             if (this.builder.horseGameScreen) {
               this.builder.horseGameScreen.update(this.clock.elapsedTime);
+            }
+            if (this.builder.ericCandle) {
+              const ft = this.clock.elapsedTime;
+              const flicker = 1 + Math.sin(ft * 9.2) * 0.08 + Math.cos(ft * 15.1) * 0.05;
+              this.builder.ericCandle.flame.scale.set(0.85 * flicker, 1.65 * flicker, 0.85 * flicker);
+              this.builder.ericCandle.flame.rotation.z = Math.sin(ft * 6.4) * 0.09;
+              this.builder.ericCandle.glow.scale.setScalar(flicker);
+              this.builder.ericCandle.light.intensity = 1.65 + Math.sin(ft * 11.3) * 0.25;
             }
             if (this.builder.invoiceGlow && this.builder.invoiceGlow.visible) {
               const s = 1 + Math.sin(this.clock.elapsedTime * 4) * 0.15;
